@@ -197,6 +197,19 @@ void __fastcall CUIUnreleaseDlg__OnKey(void* _ECX, void* _EDX, uint32_t wParam, 
         if (nResult) {
             CUIUnreleaseDlg::s_uiToolTip->ClearToolTip();
             pThis->InvalidateRect(nullptr);
+
+            // ADD THIS: Manually trigger the animation effect
+            // Get the user's character and trigger the ItemUnrelease effect
+            auto pUser = CWvsContext::GetInstance()->m_pCharacterData;
+            if (pUser) {
+                // Call the animation effect function directly
+                reinterpret_cast<void(__thiscall*)(void*, int, IWzVector2DPtr, IWzGr2DLayerPtr)>(0x00456360)(
+                    pUser->GetAnimationDisplayer(), 
+                    0, // bFlip
+                    nullptr, // pOrigin
+                    nullptr  // pOverlay
+                );
+            }
         }
     }
 }
